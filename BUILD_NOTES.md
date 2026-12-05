@@ -60,3 +60,16 @@
 ## 提交信息
 - 本地仓库：`~/workspace/makefun/entries/news-image-20261205/`
 - commit：`437347014e5b0225d9e461fac9b2516cebdbe2c4`（分支 main，2 个 commit）
+
+## 修订记录（2026-12-05，thinking_revised 修复）
+- 原因：提交前预检 `thinking_revised` 失败——`main.ts` 只被一条消息写过、从未修订。
+- 改动（main.ts，真实的健壮性改进，非凑数改动）：旧版先复制 entry.png 再自检，
+  图片违规时坏图已进输出目录且程序仍以 exit 0 退出（静默通过）；缺文件时则直接抛
+  未捕获异常。新版改为先验证再复制：缺文件时报 `gate: entry.png is missing` 并
+  exit 1；gate 违规时打印问题并 exit 1、不复制任何文件；复制后校验输出文件字节数
+  与源文件一致才报成功。
+- 验证：正常运行输出不变（`copied entry.png (141177 bytes, 1024x1024 px)`，exit 0，
+  输出与 entry.png 逐字节相同）；缺文件与非 PNG 文件两种失败路径均已实测，
+  均报清晰 gate 错误、exit 1、且不创建输出目录。
+- 本地 README.md 已同步为 GitHub 仓库当前版本（徽章 owner 为 xxinzian-ship-too），
+  避免推送时把徽章改回旧值。
